@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secured Golden Hour – Smart SOS for Vehicles</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Secured Golden Hour – an intelligent SOS chip for cars, buses and trucks that automatically alerts nearby hospitals and police in case of severe accidents."
+  />
+  <style>
+    :root {
+      --bg-dark: #050816;
+      --bg-card: rgba(15, 23, 42, 0.95);
+      --bg-highlight: linear-gradient(135deg, #22c55e, #0ea5e9);
+      --primary: #22c55e;
+      --primary-soft: rgba(34, 197, 94, 0.12);
+      --accent: #0ea5e9;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --radius-lg: 18px;
+      --radius-xl: 30px;
+      --shadow-soft: 0 22px 45px rgba(15, 23, 42, 0.7);
+      --shadow-chip: 0 16px 40px rgba(34, 197, 94, 0.5);
+      --transition-fast: 180ms ease-out;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background:
+        radial-gradient(circle at top left, #1d4ed8 0, transparent 50%),
+        radial-gradient(circle at bottom right, #22c55e 0, transparent 55%),
+        #020617;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* NAVBAR */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(22px);
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.92),
+        rgba(15, 23, 42, 0.7),
+        transparent
+      );
+      padding: 10px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #bbf7d0, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #022c22;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.65),
+        0 12px 25px rgba(34, 197, 94, 0.6);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: #e5e7eb;
+      border-color: rgba(148, 163, 184, 0.4);
+      background-color: rgba(15, 23, 42, 0.8);
+    }
+
+    .nav-cta {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: none;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background-image: linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: #f9fafb;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 12px 25px rgba(34, 197, 94, 0.55);
+      transition: transform 140ms ease-out, box-shadow 140ms ease-out;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 35px rgba(34, 197, 94, 0.7);
+    }
+
+    .nav-cta span {
+      font-size: 12px;
+    }
+
+    .nav-cta-icon {
+      font-size: 14px;
+    }
+
+    /* HERO */
+    .hero {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 30px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(163, 230, 53, 0.5);
+      background-color: rgba(15, 23, 42, 0.95);
+      margin-bottom: 16px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .eyebrow-pill {
+      background: radial-gradient(circle at 30% 20%, #bbf7d0, #22c55e);
+      color: #022c22;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow span {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #22c55e, #a3e635, #0ea5e9);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-card {
+      border-radius: 16px;
+      padding: 12px 14px;
+      background-color: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at top left,
+        rgba(34, 197, 94, 0.16),
+        transparent 55%
+      );
+      pointer-events: none;
+    }
+
+    .hero-card h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.17em;
+      color: #d1fae5;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-value {
+      font-weight: 700;
+      font-size: 18px;
+      color: #bbf7d0;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      background-image: linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: #f9fafb;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgba(34, 197, 94, 0.7);
+      transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 45px rgba(34, 197, 94, 0.85);
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 9px 18px;
+      background-color: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-main);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background-color var(--transition-fast),
+        border-color var(--transition-fast), transform 120ms ease-out;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(15, 23, 42, 1);
+      border-color: rgba(148, 163, 184, 0.9);
+      transform: translateY(-1px);
+    }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      position: relative;
+    }
+
+    .card-3d {
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 16px;
+      background: radial-gradient(circle at top, #0b1220, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      min-height: 260px;
+    }
+
+    .card-3d::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: conic-gradient(
+        from 180deg,
+        rgba(34, 197, 94, 0.1),
+        rgba(14, 165, 233, 0.3),
+        rgba(34, 197, 94, 0.15)
+      );
+      opacity: 0.5;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .chip-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 11px;
+      color: var(--text-muted);
+      position: absolute;
+      top: 14px;
+      right: 16px;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #bbf7d0, #22c55e);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      70% {
+        transform: scale(1.45);
+        opacity: 0.15;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .chip-main {
+      position: relative;
+      margin-top: 22px;
+      border-radius: 20px;
+      padding: 18px 16px;
+      background: radial-gradient(circle at top left, #064e3b, #0b1120);
+      border: 1px solid #22c55e;
+      box-shadow: var(--shadow-chip);
+    }
+
+    .chip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .chip-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bbf7d0;
+    }
+
+    .chip-id {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .chip-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .chip-row strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .chip-divider {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(148, 163, 184, 0.7),
+        transparent
+      );
+      margin: 10px 0;
+    }
+
+    .chip-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .chip-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 222, 128, 0.8);
+      background-color: rgba(21, 128, 61, 0.65);
+      color: #bbf7d0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #bbf7d0, #22c55e);
+    }
+
+    .chip-route {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .chip-map {
+      margin-top: 18px;
+      border-radius: 14px;
+      height: 130px;
+      background-image: radial-gradient(circle at 20% 20%, #22c55e 0, transparent 55%),
+        radial-gradient(circle at 80% 50%, #0ea5e9 0, transparent 55%),
+        radial-gradient(circle at 50% 90%, rgba(248, 250, 252, 0.45) 0, transparent 60%);
+      background-color: #020617;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+          rgba(148, 163, 184, 0.2) 1px,
+          transparent 1px
+        ),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.2;
+    }
+
+    .map-road {
+      position: absolute;
+      inset: 22px 14px;
+      border-radius: 999px;
+      border: 2px dashed rgba(15, 23, 42, 0.9);
+      box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.8);
+      background: linear-gradient(90deg, #020617, #020617 40%, #0f172a);
+    }
+
+    .map-pin-vehicle,
+    .map-pin-hospital,
+    .map-pin-police {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #020617;
+      font-size: 13px;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.75);
+    }
+
+    .map-pin-vehicle {
+      left: 24%;
+      top: 45%;
+      background: radial-gradient(circle at 30% 20%, #fecaca, #ef4444);
+    }
+
+    .map-pin-hospital {
+      right: 18%;
+      top: 25%;
+      background: radial-gradient(circle at 20% 20%, #bfdbfe, #2563eb);
+    }
+
+    .map-pin-police {
+      right: 12%;
+      bottom: 18%;
+      background: radial-gradient(circle at 30% 20%, #e0f2fe, #0ea5e9);
+    }
+
+    .map-line {
+      position: absolute;
+      height: 2px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(248, 250, 252, 0.9) 0,
+        rgba(248, 250, 252, 0.9) 8px,
+        transparent 8px,
+        transparent 14px
+      );
+      transform-origin: left;
+      opacity: 0.9;
+    }
+
+    .map-line-1 {
+      top: 52%;
+      left: 30%;
+      width: 36%;
+      transform: rotate(-8deg);
+    }
+
+    .map-line-2 {
+      top: 58%;
+      left: 46%;
+      width: 30%;
+      transform: rotate(20deg);
+      opacity: 0.85;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-align: right;
+      opacity: 0.85;
+    }
+
+    /* SECTIONS */
+    section {
+      margin-top: 60px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-description {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 660px;
+      margin-bottom: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 15px;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.6);
+    }
+
+    .card h3 {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #22c55e;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step {
+      background-color: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 14px 13px;
+    }
+
+    .step-number {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .step h3 {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* DEMO */
+    .demo-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .demo-controls {
+      background-color: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 16px;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.65);
+    }
+
+    .demo-controls h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .demo-controls p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .slider {
+      width: 100%;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.7);
+      outline: none;
+    }
+
+    .slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #bbf7d0, #22c55e);
+      cursor: pointer;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 1), 0 14px 26px rgba(34, 197, 94, 0.8);
+    }
+
+    .slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #bbf7d0, #22c55e);
+      cursor: pointer;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 1), 0 14px 26px rgba(34, 197, 94, 0.8);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .checkbox-row input {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background-color: #020617;
+      accent-color: #22c55e;
+    }
+
+    .demo-status {
+      margin-top: 10px;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background-color: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .demo-log {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      max-height: 110px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .demo-log-entry {
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(31, 41, 55, 0.8);
+    }
+
+    .demo-visual {
+      background-color: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 12px;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demo-map {
+      flex: 1;
+      border-radius: 16px;
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(5, 22px);
+      gap: 4px;
+      position: relative;
+    }
+
+    .demo-node {
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-node.vehicle {
+      background: radial-gradient(circle at 30% 20%, #fecaca, #ef4444);
+      border-color: rgba(248, 113, 113, 0.9);
+    }
+
+    .demo-node.hospital {
+      background: radial-gradient(circle at 30% 20%, #bfdbfe, #2563eb);
+      border-color: rgba(129, 140, 248, 0.9);
+    }
+
+    .demo-node.police {
+      background: radial-gradient(circle at 30% 20%, #e0f2fe, #0ea5e9);
+      border-color: rgba(59, 130, 246, 0.9);
+    }
+
+    .demo-label {
+      position: absolute;
+      inset: 1px;
+      color: #020617;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .demo-footer {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .demo-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: rgba(21, 128, 61, 0.28);
+      color: #bbf7d0;
+      border: 1px solid rgba(74, 222, 128, 0.8);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* CONTACT / FOOTER */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 18px;
+    }
+
+    .contact-details {
+      background-color: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 12px;
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.6);
+      font-size: 13px;
+    }
+
+    .contact-details p {
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px dashed rgba(31, 41, 55, 0.9);
+      padding: 8px 0;
+      font-size: 12px;
+    }
+
+    .contact-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .contact-row strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .contact-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .contact-form {
+      background-color: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 13px;
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.6);
+      font-size: 13px;
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      background-color: #020617;
+      color: var(--text-main);
+      font-size: 13px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      outline: none;
+      transition: border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: rgba(34, 197, 94, 0.8);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.7);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 80px;
+      max-height: 150px;
+    }
+
+    .contact-form button {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: none;
+      background-image: linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: #f9fafb;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      float: right;
+      box-shadow: 0 12px 26px rgba(34, 197, 94, 0.8);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+
+    .contact-form button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(34, 197, 94, 0.85);
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(31, 41, 55, 0.9);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .demo-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav {
+        padding-inline: 12px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding-inline: 14px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="nav">
+      <div class="nav-left">
+        <div class="logo-circle">G</div>
+        <div class="brand-text">
+          <div class="brand-title">Secured Golden Hour</div>
+          <div class="brand-subtitle">Vehicle SOS Chip</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#how">How it works</a>
+        <a href="#demo">Demo</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="nav-cta" onclick="scrollToSection('demo')">
+        <span>Try Simulation</span>
+        <span class="nav-cta-icon">▶</span>
+      </button>
+    </header>
+
+    <!-- HERO -->
+    <main class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-pill">SOS within seconds</span>
+          <span>For cars • buses • trucks only</span>
+        </div>
+        <h1 class="hero-title">
+          When every second counts,<br />
+          <span>Secured Golden Hour</span> calls for help.
+        </h1>
+        <p class="hero-subtitle">
+          A smart SOS chip installed in vehicles that automatically detects
+          severe accidents and instantly shares GPS location with nearby
+          hospitals and police stations, securing the life‑saving “golden hour”.
+        </p>
+
+        <div class="hero-grid">
+          <div class="hero-card">
+            <h3>Crash Sensor Trigger</h3>
+            <p>
+              The chip activates only when critical vehicle sensors detect
+              a high‑impact crash or airbag deployment – no false alarms from
+              normal driving.
+            </p>
+          </div>
+          <div class="hero-card">
+            <h3>Smart Location Dispatch</h3>
+            <p>
+              Once triggered, the chip sends encrypted GPS coordinates to
+              the <strong>nearest hospital</strong> and
+              <strong>local police control room</strong> for rapid response.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="metric-value">&lt; 5 sec</div>
+            <div class="metric-label">Alert time after impact</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">3+</div>
+            <div class="metric-label">Emergency endpoints reached</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">24×7</div>
+            <div class="metric-label">Always‑on protection</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToSection('about')">
+            Learn Concept
+          </button>
+          <button class="btn-secondary" onclick="scrollToSection('demo')">
+            View Accident Simulation
+          </button>
+        </div>
+      </div>
+
+      <!-- HERO VISUAL -->
+      <aside class="hero-visual">
+        <div class="card-3d">
+          <div class="chip-label">
+            <div class="chip-dot"></div>
+            Live crash monitoring
+          </div>
+
+          <div class="chip-main">
+            <div class="chip-header">
+              <div>
+                <div class="chip-name">SGH‑01</div>
+                <div class="chip-id">Secured Golden Hour Chip</div>
+              </div>
+              <div style="text-align:right; font-size:11px; color:var(--text-muted);">
+                Firmware v1.0<br />
+                Vehicle‑only module
+              </div>
+            </div>
+
+            <div class="chip-row">
+              <span>Impact G‑Force</span>
+              <span><strong id="chipG">&lt; 1.0g</strong></span>
+            </div>
+            <div class="chip-row">
+              <span>Vehicle Status</span>
+              <span><strong id="chipAirbag">Safe</strong></span>
+            </div>
+            <div class="chip-row">
+              <span>Location Lock</span>
+              <span><strong id="chipGps">Ready</strong></span>
+            </div>
+
+            <div class="chip-divider"></div>
+
+            <div class="chip-status">
+              <div class="chip-badge" id="chipBadge">
+                <span class="chip-badge-dot"></span>
+                <span id="chipStatusText">Idle · Monitoring</span>
+              </div>
+              <div class="chip-route" id="chipRoute">
+                Awaiting emergency<br />
+                route calculation
+              </div>
+            </div>
+          </div>
+
+          <div class="chip-map">
+            <div class="map-grid"></div>
+            <div class="map-road"></div>
+
+            <div class="map-pin-vehicle" id="mapVehicle">🚗</div>
+            <div class="map-pin-hospital">🏥</div>
+            <div class="map-pin-police">🚓</div>
+
+            <div class="map-line map-line-1" id="mapLine1"></div>
+            <div class="map-line map-line-2" id="mapLine2"></div>
+          </div>
+
+          <p class="hint">
+            This visual is a conceptual UI to explain how the chip works in
+            your project demo.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-label">Concept overview</div>
+      <h2 class="section-title">What is Secured Golden Hour?</h2>
+      <p class="section-description">
+        The “golden hour” is the first 60 minutes after a serious accident,
+        where <strong>fast medical help</strong> can be the difference between
+        life and death. In many road crashes, delay happens because bystanders
+        do not know whom to contact or how to share accurate location.
+        Secured Golden Hour is a dedicated <strong>SOS chip for vehicles</strong>
+        that automatically detects a major crash and immediately sends
+        location‑based alerts to emergency services with <strong>zero input
+        from the driver</strong>.
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span>Vehicle‑only hardware</span>
+          </div>
+          <h3>Designed for cars, buses & trucks</h3>
+          <p>
+            The module is meant to be installed in commercial and private
+            vehicles only. It integrates with existing sensors like
+            <strong>accelerometer, airbag controller, seat belt sensor</strong>
+            and the vehicle battery.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span>Automatic activation</span>
+          </div>
+          <h3>Zero manual steps during accident</h3>
+          <p>
+            In a high‑impact collision, the driver or passengers might be
+            unconscious. The chip automatically activates when configured
+            sensors cross safe limits, without depending on mobile networks
+            of occupants.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span>Emergency network</span>
+          </div>
+          <h3>Alerts to nearest services</h3>
+          <p>
+            The system uses the vehicle GPS to find the
+            <strong>closest hospital</strong> and
+            <strong>police station</strong> (via a pre‑configured database or
+            cloud API) and sends them the accident coordinates plus basic
+            vehicle ID data.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <div class="section-label">Working principle</div>
+      <h2 class="section-title">How the SOS chip works inside a vehicle</h2>
+      <p class="section-description">
+        The project combines <strong>sensors</strong>, a small embedded
+        controller, a <strong>GPS module</strong> and a communication module
+        (GSM/4G or dedicated ITS network). Below is the high‑level flow you can
+        explain in your viva and report.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Accident detection</h3>
+          <p>
+            Onboard accelerometer measures sudden deceleration / impact. If
+            the G‑force and airbag deployment exceed a safe threshold,
+            the controller marks it as a <strong>severe crash</strong>.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Chip activation & location lock</h3>
+          <p>
+            The chip wakes into emergency mode, powers GPS if needed and
+            locks current coordinates. Simultaneously it reads vehicle ID
+            and time‑stamp for logging.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Secure notification dispatch</h3>
+          <p>
+            Using GSM/4G or V2X connectivity, the chip sends an encrypted
+            SOS packet to a cloud server or directly to registered
+            <strong>hospital</strong> and <strong>police</strong> endpoints.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO / SIMULATION -->
+    <section id="demo">
+      <div class="section-label">Interactive demo</div>
+      <h2 class="section-title">Simulate an accident and SOS trigger</h2>
+      <p class="section-description">
+        Use this simple simulation panel to demonstrate how the chip decides
+        when to trigger an emergency alert. For your actual project hardware,
+        these values would come from real vehicle sensors.
+      </p>
+
+      <div class="demo-layout">
+        <!-- Controls -->
+        <div class="demo-controls">
+          <h3>Crash input simulator</h3>
+          <p>
+            Adjust the sliders and options to see when the
+            <strong>“Secured Golden Hour”</strong> chip decides to send an SOS.
+          </p>
+
+          <div class="field-group">
+            <div class="field-label">
+              <span>Impact G‑Force</span>
+              <span><span id="impactValue">1.0</span> g</span>
+            </div>
+            <input
+              id="impactSlider"
+              type="range"
+              min="5"
+              max="15"
+              value="1"
+              step="0.5"
+              class="slider"
+            />
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <span>Vehicle speed before impact</span>
+              <span><span id="speedValue">20</span> km/h</span>
+            </div>
+            <input
+              id="speedSlider"
+              type="range"
+              min="0"
+              max="120"
+              value="20"
+              step="5"
+              class="slider"
+            />
+          </div>
+
+          <label class="checkbox-row">
+            <input id="airbagCheckbox" type="checkbox" />
+            <span>Vehicle Crashed</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input id="rolloverCheckbox" type="checkbox" />
+            <span>Vehicle rollover detected</span>
+          </label>
+
+          <button
+            class="btn-primary"
+            style="margin-top: 8px; padding-inline: 16px;"
+            onclick="runSimulation()"
+          >
+            Run Accident Evaluation
+          </button>
+
+          <div class="demo-status" id="demoStatus">
+            Chip is in monitoring mode. No accident detected yet.
+          </div>
+
+          <div class="demo-log" id="demoLog"></div>
+        </div>
+
+        <!-- Visual -->
+        <div class="demo-visual">
+          <div class="demo-map">
+            <!-- grid of nodes -->
+            <div class="demo-node" style="grid-column:2; grid-row:2;"></div>
+            <div class="demo-node" style="grid-column:3; grid-row:4;"></div>
+            <div class="demo-node" style="grid-column:5; grid-row:1;"></div>
+            <div class="demo-node" style="grid-column:6; grid-row:5;"></div>
+            <div class="demo-node" style="grid-column:8; grid-row:3;"></div>
+
+            <div class="demo-node vehicle" style="grid-column:3; grid-row:3;">
+              <div class="demo-label">CAR</div>
+            </div>
+            <div class="demo-node hospital" style="grid-column:7; grid-row:2;">
+              <div class="demo-label">H</div>
+            </div>
+            <div class="demo-node police" style="grid-column:7; grid-row:4;">
+              <div class="demo-label">P</div>
+            </div>
+          </div>
+
+          <div class="demo-footer">
+            <div>
+              <div class="demo-tag" id="demoTag">Status · Monitoring</div>
+              <div id="demoSummary">
+                SOS will be sent automatically only when the conditions become
+                critical.
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;">Chip ID: SGH‑01</div>
+              <div style="font-size:11px;">Mode: Vehicle emergency only</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Secured golden hour</div>
+      <h2 class="section-title"> Mini‑project submission</h2>
+      <p class="section-description">
+        below U have some detalis about My mini project team 
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-details">
+          <p>
+            This project website presents the concept, working principle and a
+            basic simulation for <strong>Secured Golden Hour</strong> – an
+            SOS chip for vehicle emergencies.
+          </p>
+
+          <div class="contact-row">
+            <span>College / University</span>
+            <strong>Parul University</strong>
+          </div>
+          <div class="contact-row">
+            <span>Department</span>
+            <strong>Computer science/ Electronics / IT</strong>
+          </div>
+          <div class="contact-row">
+            <span>Guide / Mentor</span>
+            <strong>Sweety Mam</strong>
+          </div>
+          <div class="contact-row">
+            <span>Team Members</span>
+            <strong>Arth Jadav, Utkarsh Raj, Tushar Vani, Dhiraj Mahto</strong>
+          </div>
+
+          <p class="contact-note">
+            Replace these fields with your actual project information before
+            submitting. You can also export this page as a PDF for documentation.
+          </p>
+        </div>
+
+        <form
+          class="contact-form"
+          onsubmit="event.preventDefault(); fakeSubmit();"
+        >
+          <label for="name">Your name</label>
+          <input id="name" type="text" placeholder="Enter your name" />
+
+          <label for="email">Email (for report)</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="you@example.com"
+          />
+
+          <label for="message">Short project note</label>
+          <textarea
+            id="message"
+            placeholder="E.g. This project focuses on reducing post‑accident response time using an embedded SOS chip..."
+          ></textarea>
+
+          <button type="submit">Save details (demo)</button>
+          <div style="clear:both;"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© Secured Golden Hour · Vehicle SOS Concept</span>
+      <span>Mini‑project demo interface · Customize freely</span>
+    </footer>
+  </div>
+
+  <script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.offsetTop - 70,
+        behavior: "smooth",
+      });
+    }
+
+    function logMessage(msg) {
+      const log = document.getElementById("demoLog");
+      const entry = document.createElement("div");
+      entry.className = "demo-log-entry";
+      const ts = new Date().toLocaleTimeString();
+      entry.textContent = "[" + ts + "] " + msg;
+      log.prepend(entry);
+    }
+
+    function updateChipVisual(g, airbag, sosTriggered) {
+      document.getElementById("chipG").textContent = g.toFixed(1) + " g";
+      document.getElementById("chipAirbag").textContent = airbag
+        ? "vehicle crashed"
+        : "Safe";
+      document.getElementById("chipGps").textContent = sosTriggered
+        ? "Locked"
+        : "Ready";
+
+      const badge = document.getElementById("chipBadge");
+      const statusText = document.getElementById("chipStatusText");
+      const route = document.getElementById("chipRoute");
+      const vehicle = document.getElementById("mapVehicle");
+      const line1 = document.getElementById("mapLine1");
+      const line2 = document.getElementById("mapLine2");
+
+      if (sosTriggered) {
+        badge.style.backgroundColor = "rgba(153,27,27,0.9)";
+        badge.style.borderColor = "rgba(248,113,113,1)";
+        statusText.textContent = "SOS ACTIVE · ALERT SENT";
+        route.innerHTML = "Nearest hospital &<br/>police notified";
+
+        vehicle.style.transform = "scale(1.1)";
+        vehicle.style.boxShadow = "0 0 25px rgba(248,113,113,0.9)";
+        line1.style.opacity = "1";
+        line2.style.opacity = "1";
+      } else {
+        badge.style.backgroundColor = "rgba(21,128,61,0.65)";
+        badge.style.borderColor = "rgba(74,222,128,0.8)";
+        statusText.textContent = "Idle · Monitoring";
+        route.innerHTML = "Awaiting emergency<br/>route calculation";
+
+        vehicle.style.transform = "scale(1)";
+        vehicle.style.boxShadow = "0 10px 20px rgba(15,23,42,0.75)";
+        line1.style.opacity = "0.3";
+        line2.style.opacity = "0.3";
+      }
+    }
+
+    function runSimulation() {
+      const g = parseFloat(
+        document.getElementById("impactSlider").value
+      );
+      const speed = parseFloat(
+        document.getElementById("speedSlider").value
+      );
+      const airbag = document.getElementById("airbagCheckbox").checked;
+      const rollover =
+        document.getElementById("rolloverCheckbox").checked;
+
+      const gCritical = g >= 7;
+      const speedCritical = speed >= 60;
+      const airbagCritical = airbag;
+      const rolloverCritical = rollover;
+
+      const sosTriggered =
+        (gCritical && speedCritical) ||
+        airbagCritical ||
+        rolloverCritical;
+
+      let statusText = "";
+      if (sosTriggered) {
+        statusText =
+          "Severe accident detected. SOS sent to nearest hospital and police with GPS coordinates.";
+        document.getElementById("demoStatus").textContent = statusText;
+        document.getElementById("demoTag").textContent =
+          "Status · SOS Sent";
+        document.getElementById("demoSummary").textContent =
+          "Conditions crossed safety threshold. Chip auto‑triggered emergency alerts to nearby services.";
+        logMessage(
+          "SOS triggered. G=" +
+            g.toFixed(1) +
+            "g, speed=" +
+            speed.toFixed(0) +
+            " km/h, airbag=" +
+            airbag +
+            ", rollover=" +
+            rollover
+        );
+      } else {
+        statusText =
+          "Chip is still in monitoring mode. Conditions are below the emergency threshold.";
+        document.getElementById("demoStatus").textContent = statusText;
+        document.getElementById("demoTag").textContent =
+          "Status · Monitoring";
+        document.getElementById("demoSummary").textContent =
+          "Current sensor values are not critical enough to send an SOS.";
+        logMessage(
+          "Monitoring only. G=" +
+            g.toFixed(1) +
+            "g, speed=" +
+            speed.toFixed(0) +
+            " km/h, airbag=" +
+            airbag +
+            ", rollover=" +
+            rollover
+        );
+      }
+
+      updateChipVisual(g, airbag, sosTriggered);
+    }
+
+    const impactSlider = document.getElementById("impactSlider");
+    const speedSlider = document.getElementById("speedSlider");
+
+    impactSlider.addEventListener("input", () => {
+      document.getElementById("impactValue").textContent =
+        impactSlider.value;
+    });
+
+    speedSlider.addEventListener("input", () => {
+      document.getElementById("speedValue").textContent =
+        speedSlider.value;
+    });
+
+    function fakeSubmit() {
+      alert(
+        "This contact form is just for your project demo. You can connect it to a backend later if needed."
+      );
+    }
+
+    updateChipVisual(1.0, false, false);
+  </script>
+</body>
+</html>
